@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow p-4">
+
+    <h3 class="mb-3">📊 Model Evaluation</h3>
+
+    <h5>Accuracy</h5>
+    <pre class="p-3 bg-light rounded">
+        {% include "../static/images/accuracy.txt" %}
+    </pre>
+
+    <h5 class="mt-4">Classification Report</h5>
+    <pre class="p-3 bg-light rounded">
+        {% include "../static/images/classification_report.txt" %}
+    </pre>
+
+    <h5 class="mt-4">Confusion Matrix</h5>
+    <img src="{{ url_for('static', filename='images/confusion_matrix.png') }}"
+         class="img-fluid rounded border" alt="Confusion Matrix">
+
+</div>
+{% endblock %}

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Review Analyzer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f3f5f7;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .card {
+            border-radius: 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        }
+        .header-title {
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #2f3542;
+        }
+        .btn-custom {
+            background: #4c6ef5;
+            color: white;
+            font-weight: 600;
+            border-radius: 12px;
+        }
+        .btn-custom:hover {
+            background: #3b5bdb;
+            color: white;
+        }
+        .result-box {
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        .positive { background: #d3f9d8; }
+        .negative { background: #ffe3e3; }
+        .neutral { background: #fff3bf; }
+    </style>
+</head>
+<body>
+<a class="nav-link" href="/evaluation">Evaluation</a>
+
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h1 class="header-title">🛒 E-Commerce Review Analyzer</h1>
+        <p class="text-muted">Analyze sentiment & get product improvement suggestions</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card p-4">
+                <form method="POST">
+                    <label class="form-label fw-bold">Enter your review:</label>
+                    <textarea name="review_text" class="form-control" rows="5" required></textarea>
+
+                    <div class="text-end mt-3">
+                        <button type="submit" class="btn btn-custom px-4">Analyze</button>
+                    </div>
+                </form>
+
+                {% if sentiment %}
+                <div class="result-box {{ sentiment }}">
+                    <h5 class="fw-bold">Sentiment: {{ sentiment | capitalize }}</h5>
+
+                    <h6 class="mt-3 fw-bold">Suggestions:</h6>
+                    <ul>
+                        {% for s in suggestions %}
+                        <li>{{ s }}</li>
+                        {% endfor %}
+                    </ul>
+
+                    {% if details %}
+                    <h6 class="mt-3 fw-bold">Evidence (from dataset):</h6>
+                    <ul>
+                        {% for d in details %}
+                        <li>{{ d }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% endif %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
